@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "EventStatus": {
+      "enum": [
+        "SUCCESS",
+        "FAILED",
+        "DELAYED"
+      ],
+      "title": "EventStatus",
+      "type": "string"
+    },
+    "EventType": {
+      "enum": [
+        "RUN_START",
+        "RUN_END",
+        "FRESHNESS_UPDATE"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "ObservedUpstream": {
+      "description": "Represents 'observed' lineage evidence from the execution system.\nThis is NOT authoritative lineage, but a hint for the lineage graph.",
+      "properties": {
+        "asset_external_id": {
+          "description": "The unique, stable identifier of the upstream asset in the source system.",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Asset External Id",
+          "type": "string"
+        },
+        "asset_name": {
+          "description": "Human-readable name of the upstream asset (informational).",
+          "title": "Asset Name",
+          "type": "string"
+        },
+        "source_system": {
+          "description": "The system where this upstream asset resides (e.g., 'SNOWFLAKE', 'S3').",
+          "title": "Source System",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_external_id",
+        "asset_name",
+        "source_system"
+      ],
+      "title": "ObservedUpstream",
+      "type": "object"
+    }
+  },
+  "description": "Enterprise-grade Event Ingestion Schema v1.\nActs as a pure boundary for capturing execution state.",
+  "example": {
+    "asset_external_id": "adls://gold/sales/fact_orders",
+    "asset_name": "Fact Orders",
+    "asset_type": "DATASET",
+    "event_id": "evt-550e8400-e29b-41d4-a716-446655440000",
+    "event_time": "2023-10-27T10:00:00Z",
+    "event_type": "RUN_END",
+    "metadata": {
+      "cluster_id": "0601-123456-abcde",
+      "rows_affected": 1050
+    },
+    "observed_upstreams": [
+      {
+        "asset_external_id": "adls://silver/sales/orders",
+        "asset_name": "Silver Orders",
+        "source_system": "ADLS"
+      }
+    ],
+    "schema_version": "1.0.0",
+    "source_system": "DATABRICKS",
+    "status": "SUCCESS"
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "description": "Schema version for backward compatibility handling.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "description": "Unique, immutable identifier for this specific event occurrence. Used for idempotency and deduplication.",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "asset_external_id": {
+      "description": "Primary Identity. Stable, system-specific identifier for the asset (e.g., ARN, unique path). Decoupled from display name.",
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Asset External Id",
+      "type": "string"
+    },
+    "asset_name": {
+      "description": "Informational only. Human-readable name of the asset for display/debugging.",
+      "title": "Asset Name",
+      "type": "string"
+    },
+    "asset_type": {
+      "description": "Logical type of the asset (e.g., 'PIPELINE', 'DATASET').",
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/EventType",
+      "description": "Lifecycle point of the event (RUN_START, RUN_END, FRESHNESS_UPDATE)."
+    },
+    "status": {
+      "$ref": "#/$defs/EventStatus",
+      "description": "Outcome or state of the event (SUCCESS, FAILED, DELAYED)."
+    },
+    "source_system": {
+      "description": "System emitting the event (e.g., 'ADF', 'DATABRICKS').",
+      "title": "Source System",
+      "type": "string"
+    },
+    "event_time": {
+      "description": "UTC timestamp of when the event actually occurred.",
+      "format": "date-time",
+      "title": "Event Time",
+      "type": "string"
+    },
+    "observed_upstreams": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ObservedUpstream"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Observational Lineage Evidence. List of upstream assets detected during this execution. NOT authoritative.",
+      "title": "Observed Upstreams"
+    },
+    "metadata": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Opaque map of raw execution facts (e.g., rows_processed, error_message, compute_sku). No logic should be driven by structure here.",
+      "title": "Metadata"
+    }
+  },
+  "required": [
+    "event_id",
+    "asset_external_id",
+    "asset_name",
+    "asset_type",
+    "event_type",
+    "status",
+    "source_system",
+    "event_time"
+  ],
+  "title": "EventIngest",
+  "type": "object"
+}

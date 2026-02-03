@@ -1,0 +1,80 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/*.so
+**/.Python
+**/*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+.venv/
+ENV/
+env/
+**/venv/
+**/.venv/
+**/ENV/
+**/env/
+
+# IDEs
+.vscode/
+.idea/
+**/.vscode/
+**/.idea/
+**/*.swp
+**/*.swo
+**/*~
+
+# Environment (CRITICAL)
+.env
+**/.env
+.env.local
+.env.*.local
+**/.env.local
+**/.env.*.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+platform.db
+**/platform.db
+
+# Logs
+*.log
+**/*.log
+server.log
+**/server.log
+
+# OS
+.DS_Store
+Thumbs.db
+**/.DS_Store
+**/Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+**/.pytest_cache/
+**/.coverage
+**/htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+**/*.tmp
+**/*.bak
+**/*.orig
+
+# Deployment
+*.zip
+*.tar.gz
+**/*.zip
+**/*.tar.gz

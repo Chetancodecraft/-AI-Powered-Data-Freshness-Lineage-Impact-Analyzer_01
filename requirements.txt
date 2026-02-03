@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy
+pyodbc
+pydantic
+pydantic-settings
+python-dotenv
+azure-identity
+azure-mgmt-datafactory
+databricks-sdk
+openai
+requests
